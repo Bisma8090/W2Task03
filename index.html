@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Website</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <header>
+      <div class="flex justify-between items-center pt-8 px-16">
+        <div>
+          <img
+            class="w-32"
+            src="assets/c323e6145fe44fe9aa4ff0011347ab73c5d6358d (1).png"
+            alt=""
+          />
+        </div>
+        <div class="flex gap-12 justify-between">
+          <div>Home</div>
+          <div>Special offers</div>
+          <div class="bg-orange-400 px-6 py-2 rounded-3xl text-white text-sm">
+            Restaurants
+          </div>
+          <div>Track order</div>
+        </div>
+        <a href="cart.html">
+  <div class="relative">
+    <img
+      class="bg-black p-[4px] rounded-[50%]"
+      src="        assets/shopping_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24 1.png
+"
+      alt=""
+    />
+    <span
+      id="cartCount"
+      class="absolute -top-2 -right-2 bg-orange-500 text-white text-xs w-5 h-5 flex items-center justify-center rounded-full"
+    >
+    </span>
+  </div>
+</a>
+      </div>
+    </header>
+    <section
+      class="w-[90%] bg-blue-950 flex justify-between gap-12 rounded-[10px] mt-8 mx-auto relative"
+    >
+      <div class="px-12 py-32 px-12 py-32 flex flex-col">
+        <p class="text-white">I'm lovin' it</p>
+        <h1 class="text-4xl text-white font-bold">McDonald’s East London</h1>
+        <div class="flex gap-4 mt-8">
+          <div
+            class="flex items-center gap-2 border border-white py-1 px-4 rounded-3xl"
+          >
+            <img class="w-8 rounded-[50%]" src="assets/c1.png" alt="" />
+            <span class="text-[10px] text-white">Minimum Order: 12 GBP</span>
+          </div>
+          <div
+            class="flex items-center gap-2 border border-white py-1 px-4 rounded-3xl"
+          >
+            <img class="w-6 rounded-[50%]" src="assets/c2.png" alt="" />
+            <span class="text-xs text-white">Dedivvery in 20-25 Minutes</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <img
+          class="h-[370px] w-[520px] p-8"
+          src="assets/408da7d640abc99b6edf6290110ecf4a706ecaa8.png"
+          alt=""
+        />
+        <img
+          class="h-24 w-20 absolute bottom-9 left-0 -mb-2 -ml-4 rounded-[6px] border-2 border-white"
+          src="assets/v3.png"
+          alt="hhh"
+        />
+      </div>
+      <div
+        class="flex items-center absolute bottom-0 left-0 -mb-2 -ml-0 bg-orange-500 text-white px-4 py-2 rounded-[6px]"
+      >
+        <img class="w-6 p-[4px] rounded-[50%]" src="assets/V44.png" alt="" />
+        <span class="text-xs">Open until 3:00AM</span>
+      </div>
+    </section>
+    <section class="flex justify-between mx-auto my-12 pr-12 w-[82%]">
+      <div class="text-2xl font-bold">
+        All Offers from McDonald’s East London
+      </div>
+      <div
+        class="flex items-center border-2 pr-12 border-gray-500 rounded-[22px]"
+      >
+        <img class="w-8 p-[4px] rounded-[50%]" src="assets/search.png" alt="" />
+        <input
+          type="text"
+          placeholder="Search from here..."
+          class="outline-none px-2 py-2 w-full"
+        />
+      </div>
+    </section>
+    <section
+      class="flex overflow-x-auto gap-6 bg-orange-500 items-center text-white px-6 py-6"
+    >
+      <div
+        class="categoryBtn bg-black text-xs py-2 px-6 rounded-[16px] cursor-pointer"
+        data-category="all"
+      >
+        Offers
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="burgers">
+        Burgers
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="fries">Fries</div>
+
+      <div class="categoryBtn cursor-pointer" data-category="snacks">
+        Snacks
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="salads">
+        Salads
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="drinks">
+        Cold Drinks
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="happymeal">
+        Happy Meal
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="desserts">
+        Desserts
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="hotdrinks">
+        Hot Drinks
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="sauces">
+        Sauces
+      </div>
+
+      <div class="categoryBtn cursor-pointer" data-category="orbit">Orbit</div>
+    </section>
+    <section>
+      <h1 class="text-4xl pl-14 py-12 font-bold">Burgers</h1>
+      <div
+        id="burgerContainer"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-14"
+      ></div>
+    </section>
+    <section>
+      <h1 class="text-4xl pl-14 py-12 text-orange-500 font-bold">Fries</h1>
+      <div
+        id="friesContainer"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-14"
+      ></div>
+    </section>
+    <section>
+      <h1 class="text-4xl pl-14 py-12 text-orange-500 font-bold">
+        Cold Drinks
+      </h1>
+      <div
+        id="drinksContainer"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-14"
+      ></div>
+    </section>
+    <section
+      id="productContainer"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-14 pb-16"
+    ></section>
+    <section
+      class="grid grid-cols-1 w-[90%] mx-auto mb-16 rounded-2xl shadow-[0_-4px_15px_rgba(156,163,175,0.5)] md:grid-cols-3 gap-8"
+    >
+      <div class="pl-12 pt-16 pb-6">
+        <h1 class="flex items-center text-2xl text-black pb-6 font-bold gap-2">
+          <img src="assets/icon1.png" alt="Delivery" class="w-6 h-6" />
+          Delivery information
+        </h1>
+        <p class="pb-1 text-sm">
+          <strong>Monday:</strong> 12:00 AM-3:00 AM,8:00 AM-3:00
+        </p>
+        <p class="pb-1 text-sm"><strong>Tuesday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Wednesday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Thursday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Friday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Saturday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Sunday:</strong> 08:00 AM-12:00 AM</p>
+        <p class="pb-1 text-sm">
+          <strong>Established time until delivery:</strong> 20 min
+        </p>
+      </div>
+      <div class="pl-12 pt-16 pb-6">
+        <h1 class="flex items-center text-2xl text-black pb-6 font-bold gap-2">
+          <img src="assets/icon2.png" alt="Delivery" class="w-6 h-6" />
+          Contact Information
+        </h1>
+        <p class="pb-1 text-sm">
+          If you have allergies or other dietary restrictions, please contact
+          the restaurant. The restaurant will provide food-specific information
+          upon request.
+        </p>
+        <p class="pb-1 text-sm">
+          <strong>Phone number:</strong> <br />
+          +934443-43
+        </p>
+        <p class="pb-1 text-sm">
+          <strong>Website:</strong> <br />
+          http://mcdonalds.uk/
+        </p>
+      </div>
+      <div class="bg-[#03081F] text-white pl-12 pt-16 pb-6">
+        <h1
+          class="flex items-center text-2xl pb-6 text-2xl text-white pb-6 font-bold font-bold gap-2"
+        >
+          <img src="assets/icon3.png" alt="Delivery" class="w-6 h-6" />
+          Operational Times
+        </h1>
+        <p class="pb-1 text-sm"><strong>Monday:</strong>8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Tuesday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Wednesday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Thursday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm">
+          <strong>Friday:</strong> ">Friday: 8:00 AM-3:00 AM
+        </p>
+        <p class="pb-1 text-sm"><strong>Saturday:</strong> 8:00 AM-3:00 AM</p>
+        <p class="pb-1 text-sm"><strong>Sunday:</strong> 08:00 AM-3:00 AM</p>
+      </div>
+    </section>
+    <section class="bg-gray-200 w-[90%] mx-auto p-8 rounded-xl">
+      <div class="flex justify-between items-start px-12">
+        <div class="text-2xl text-black font-bold">Know more about us!</div>
+
+        <div class="flex gap-6 items-center">
+          <div class="border border-orange-500 px-4 py-2 rounded-3xl text-sm">
+            Frequent Questions
+          </div>
+          <div>Who we are?</div>
+          <div>Partner Program</div>
+          <div>Help & Support</div>
+        </div>
+      </div>
+
+      <div class="w-[90%] mx-auto">
+        <div class="flex flex-col md:flex-row bg-[#03081F] my-16 p-12 gap-12">
+          <div class="md:w-1/2">
+            <h2
+              class="text-2xl font-bold mb-4 py-2 px-4 rounded-3xl bg-orange-600"
+            >
+              How does Order.UK work?
+            </h2>
+            <p class="mb-2 text-white">What payment methods are accepted?</p>
+            <p class="mb-2 text-white">Can I track my order in real-time?</p>
+            <p class="mb-2 text-white">
+              Are there any special discounts or promotions available?
+            </p>
+            <p class="mb-2 text-white">Is Order.UK available in my area?</p>
+          </div>
+
+          <div class="md:w-3/4 flex flex-col">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div
+                class="bg-gray-100 p-4 rounded-xl flex flex-col items-center text-center shadow"
+              >
+                <h3 class="font-bold mb-2">Place an Order!</h3>
+                <img
+                  src="assets/im1.png"
+                  alt="Delivery"
+                  class="w-12 h-12 mb-2"
+                />
+                <p class="text-xs text-gray-600">
+                  Place order through our website or Mobile app
+                </p>
+              </div>
+
+              <div
+                class="bg-gray-100 p-4 rounded-xl flex flex-col items-center text-center shadow"
+              >
+                <h3 class="font-bold mb-2">Track Progress</h3>
+                <img
+                  src="assets/im2.png"
+                  alt="Ingredients"
+                  class="w-12 h-12 mb-2"
+                />
+                <p class="text-xs text-gray-600">
+                  You can track your order status with delivery time
+                </p>
+              </div>
+
+              <div
+                class="bg-gray-100 p-4 rounded-xl flex flex-col items-center text-center shadow"
+              >
+                <h3 class="font-bold mb-2">Get your Order!</h3>
+                <img
+                  src="assets/im3.png"
+                  alt="Support"
+                  class="w-12 h-12 mb-2"
+                />
+                <p class="text-xs text-gray-600">
+                  Receive your order at a lightning fast speed!
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 text-center text-white text-sm">
+              Order.UK simplifies the food ordering process. Browse through our
+              diverse menu, select your favorite dishes, and proceed to
+              checkout. Your delicious meal will be on its way to your doorstep
+              in no time!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <section class="bg-gray-200 mb-16 pb-8">
+  <div class="w-[90%] mx-auto my-8">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center mb-8 gap-8"
+    >
+      <div class="md:w-1/2 pt-10">
+        <h2 class="text-3xl font-bold text-black">Customers Review</h2>
+      </div>
+
+      <div class="md:w-1/2 flex gap-4 pt-10 justify-end">
+        <img
+          src="assets/Group 57.png"
+          class="w-12 h-12 rounded-lg cursor-pointer hover:scale-105 transition"
+          onclick="showSlide(1)"
+        />
+
+        <img
+          src="assets/Group 56.png"
+          class="w-12 h-12 rounded-lg cursor-pointer hover:scale-105 transition"
+          onclick="showSlide(2)"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="w-[85%] mx-auto overflow-hidden mb-12">
+
+    <div
+      id="reviewSlider"
+      class="flex transition-transform duration-500 ease-in-out"
+    >
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 min-w-full">
+
+        <div class="bg-white p-6 rounded-lg  shadow-md">
+          <div class="flex items-center ">
+            <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+              <img src="assets/dacf3c15cfffaae581d294e098c6e189e54be2b3.png">
+            </div>
+
+            <div class="flex justify-between w-full text-sm">
+              <div class="border-l-2 border-[#FC8A06] pl-2">
+                <h4 class="font-bold">St Glx</h4>
+                <p class="text-[#FC8A06]">South London</p>
+              </div>
+
+              <div class="text-right text-[#FC8A06]">
+                ★★★★★
+                <p class="text-xs text-gray-500">24th September, 2023</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-gray-800 text-sm">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was
+            up to the usual McDonald's standard – hot and satisfying.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+              <img src="assets/dacf3c15cfffaae581d294e098c6e189e54be2b3.png">
+            </div>
+
+            <div class="flex justify-between w-full text-sm">
+              <div class="border-l-2 border-[#FC8A06] pl-2">
+                <h4 class="font-bold">St Glx</h4>
+                <p class="text-[#FC8A06]">South London</p>
+              </div>
+
+              <div class="text-right text-[#FC8A06]">
+                ★★★★★
+                <p class="text-xs text-gray-500">24th September, 2023</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-gray-800 text-sm">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was
+            up to the usual McDonald's standard – hot and satisfying.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+              <img src="assets/dacf3c15cfffaae581d294e098c6e189e54be2b3.png">
+            </div>
+
+            <div class="flex justify-between w-full text-sm">
+              <div class="border-l-2 border-[#FC8A06] pl-2">
+                <h4 class="font-bold">St Glx</h4>
+                <p class="text-[#FC8A06]">South London</p>
+              </div>
+
+              <div class="text-right text-[#FC8A06]">
+                ★★★★★
+                <p class="text-xs text-gray-500">24th September, 2023</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-gray-800 text-sm">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was
+            up to the usual McDonald's standard – hot and satisfying.
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- SLIDE 2 (same cards again) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 min-w-full">
+
+        <!-- Same 3 cards again -->
+        <!-- Card 1 -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+              <img src="assets/dacf3c15cfffaae581d294e098c6e189e54be2b3.png">
+            </div>
+
+            <div class="flex justify-between w-full text-sm">
+              <div class="border-l-2 border-[#FC8A06] pl-2">
+                <h4 class="font-bold">St Glx</h4>
+                <p class="text-[#FC8A06]">South London</p>
+              </div>
+
+              <div class="text-right text-[#FC8A06]">
+                ★★★★★
+                <p class="text-xs text-gray-500">24th September, 2023</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-gray-800 text-sm">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was
+            up to the usual McDonald's standard – hot and satisfying.
+          </p>
+        </div>
+
+
+        <!-- Card 2 -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+              <img src="assets/dacf3c15cfffaae581d294e098c6e189e54be2b3.png">
+            </div>
+
+            <div class="flex justify-between w-full text-sm">
+              <div class="border-l-2 border-[#FC8A06] pl-2">
+                <h4 class="font-bold">St Glx</h4>
+                <p class="text-[#FC8A06]">South London</p>
+              </div>
+
+              <div class="text-right text-[#FC8A06]">
+                ★★★★★
+                <p class="text-xs text-gray-500">24th September, 2023</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-gray-800 text-sm">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was
+            up to the usual McDonald's standard – hot and satisfying.
+          </p>
+        </div>
+
+
+        <!-- Card 3 -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+              <img src="assets/dacf3c15cfffaae581d294e098c6e189e54be2b3.png">
+            </div>
+
+            <div class="flex justify-between w-full text-sm">
+              <div class="border-l-2 border-[#FC8A06] pl-2">
+                <h4 class="font-bold">St Glx</h4>
+                <p class="text-[#FC8A06]">South London</p>
+              </div>
+
+              <div class="text-right text-[#FC8A06]">
+                ★★★★★
+                <p class="text-xs text-gray-500">24th September, 2023</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-gray-800 text-sm">
+            The positive aspect was undoubtedly the efficiency of the service.
+            The queue moved quickly, the staff was friendly, and the food was
+            up to the usual McDonald's standard – hot and satisfying.
+          </p>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+        <h2 class="text-3xl font-bold text-black pl-16 pb-16">Similar Restaurants</h2>
+ <div class="w-[90%] mx-auto flex gap-4 px-6">
+
+    <img src="assets/Group 16.png" class="w-full h-48 object-cover rounded-xl">
+
+    <img src="assets/Group 17.png" class="w-full h-48 object-cover rounded-xl">
+
+    <img src="assets/Group 18.png" class="w-full h-48 object-cover rounded-xl">
+
+    <img src="assets/Group 19.png" class="w-full h-48 object-cover rounded-xl">
+
+    <img src="assets/Group 20.png" class="w-full h-48 object-cover rounded-xl">
+
+    <img src="assets/Group 21.png" class="w-full h-48 object-cover rounded-xl">
+
+  </div>
+</section>
+ <footer class="bg-gray-200 mt-16 pt-12">
+
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+
+      <div class="space-y-6">
+        <h1 class="text-5xl font-bold">
+          Order<span class="bg-black text-white px-1 text-sm align-top">.UK</span>
+        </h1>
+
+        <div class="flex gap-4">
+          <img src="assets/Vector (3).png" alt="App Store" class="w-32 bg-black px-4 py-2 rounded-lg cursor-pointer">
+          <img src="assets/Vector (3).png" alt="Google Play" class="w-32 bg-black px-4 py-2  rounded-lg cursor-pointer">
+        </div>
+
+        <p class="text-sm text-gray-600">
+          Company # 490039-445, Registered with House of companies.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="font-semibold text-lg">Get Exclusive Deals in your Inbox</h2>
+
+        <div class="flex">
+          <input id="email"
+            type="email"
+            placeholder="youremail@gmail.com"
+            class="w-full px-4 py-2 rounded-l-full  bg-gray-200  text-black border border-gray-300  focus:outline-none"
+          >
+          <button onclick="subscribe()"
+            class="bg-orange-500 hover:bg-orange-600 text-white px-6 rounded-r-full">
+            Subscribe
+          </button>
+        </div>
+
+        <p class="text-xs text-gray-600">
+          we wont spam, read our <span class="underline cursor-pointer">email policy</span>
+        </p>
+
+        <div class="flex gap-4 text-xl mt-3">
+          <span class="cursor-pointer"><img src="assets/1029ebbdc2fcc530c8dd76c857b46d89a0169ca9.png" class="w-6" alt=""></span>
+          <span class="cursor-pointer"><img src="assets/3c6327f0738689ba2fea2973454a5fab7b84b44a.png" class="w-6" alt=""></span>
+          <span class="cursor-pointer"><img src="assets/a686a5c999f0710ab2adfcc576d7e1ab76ad9000.png" alt="" class="w-6"></span>
+          <span class="cursor-pointer"><img src="assets/ea3fd0ea1bc023b83de8415b6529cd42075fa995.png" alt="" class="w-6"></span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-semibold text-lg">Legal Pages</h2>
+        <ul class="space-y-2 text-gray-700 text-sm">
+          <li class="hover:underline cursor-pointer">Terms and conditions</li>
+          <li class="hover:underline cursor-pointer">Privacy</li>
+          <li class="hover:underline cursor-pointer">Cookies</li>
+          <li class="hover:underline cursor-pointer">Modern Slavery Statement</li>
+        </ul>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-semibold text-lg">Important Links</h2>
+        <ul class="space-y-2 text-gray-700 text-sm">
+          <li class="hover:underline cursor-pointer">Get help</li>
+          <li class="hover:underline cursor-pointer">Add your restaurant</li>
+          <li class="hover:underline cursor-pointer">Sign up to deliver</li>
+          <li class="hover:underline cursor-pointer">Create a business account</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="bg-black text-white mt-10 py-4">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-sm gap-4">
+
+        <p>Order.uk Copyright 2025, All Rights Reserved.</p>
+
+        <div class="flex gap-6">
+          <span class="hover:underline cursor-pointer">Privacy Policy</span>
+          <span class="hover:underline cursor-pointer">Terms</span>
+          <span class="hover:underline cursor-pointer">Pricing</span>
+          <span class="hover:underline cursor-pointer">Do not sell or share my personal information</span>
+        </div>
+
+      </div>
+    </div>
+
+  </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
